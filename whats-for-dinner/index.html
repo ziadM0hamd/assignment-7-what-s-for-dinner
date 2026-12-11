@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What's For Dinner</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="min-vh-100 d-flex flex-column">
+
+  <!-- Header -->
+  <header class="bg-white shadow-sm border-bottom border-warning-subtle">
+    <div class="container px-0 py-3">
+      <div class="row g-0 justify-content-center">
+        <div class="col-12 col-xxl-11 px-0 px-xxl-4 header-box">
+          <div class="d-flex justify-content-between align-items-center">
+
+        <div class="d-flex align-items-center gap-3">
+          <div class="bg-brand text-white rounded-circle shadow d-flex justify-content-center align-items-center fs-5 logo-box">
+            <i class="bi bi-cup-hot-fill"></i>
+          </div>
+          <div>
+            <h2 class="fs-4 fw-bold mb-0">What's For Dinner</h2>
+            <p class="text-secondary mb-0">Your daily meal inspiration</p>
+          </div>
+        </div>
+
+        <!-- Desktop icons -->
+        <div class="d-none d-lg-flex align-items-center gap-4 fs-5 text-dark">
+          <i class="bi bi-bookmark-fill nav-icon"></i>
+          <i class="bi bi-clock-history nav-icon"></i>
+          <i class="bi bi-gear-fill nav-icon"></i>
+          <div class="rounded-circle border border-2 border-warning bg-secondary-subtle d-flex justify-content-center align-items-center fs-5 avatar-box">
+            <i class="bi bi-person-fill"></i>
+          </div>
+        </div>
+
+        <!-- Mobile menu button -->
+        <button class="btn border-0 fs-3 d-lg-none p-0" type="button" data-bs-toggle="collapse" data-bs-target="#mobileMenu">
+          <i class="bi bi-list"></i>
+        </button>
+          </div>
+
+          <!-- Mobile menu -->
+          <div class="collapse d-lg-none" id="mobileMenu">
+            <ul class="list-unstyled fs-6 mb-0 mt-3 pt-3 border-top">
+              <li class="py-2 nav-icon"><i class="bi bi-bookmark-fill me-3"></i>Saved Recipes</li>
+              <li class="py-2 nav-icon"><i class="bi bi-clock-history me-3"></i>Recent</li>
+              <li class="py-2 nav-icon"><i class="bi bi-gear-fill me-3"></i>Settings</li>
+              <li class="py-2 d-flex align-items-center">
+                <span class="rounded-circle border border-2 border-warning bg-secondary-subtle d-inline-flex justify-content-center align-items-center me-3 avatar-box">
+                  <i class="bi bi-person-fill"></i>
+                </span>
+                Profile
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container px-0 py-4 flex-grow-1">
+    <div class="row g-0 justify-content-center">
+      <div class="col-12 col-xxl-11 px-0 px-xxl-4">
+        <section class="bg-white shadow-lg border border-warning-subtle rounded-5 overflow-hidden">
+      <div class="row g-0 recipe-row">
+
+        <!-- Image side -->
+        <div class="col-12 col-lg-5">
+          <div class="h-100">
+            <div class="position-relative h-100">
+
+              <!-- mobile image (all corners rounded) -->
+              <img id="recipeImageMobile" class="recipe-img d-lg-none w-100 object-fit-cover" src="" alt="Recipe image">
+              <!-- desktop image (fills the whole left side) -->
+              <img id="recipeImage" class="d-none d-lg-block position-absolute top-0 start-0 w-100 h-100 object-fit-cover" src="" alt="Recipe image">
+
+              <span class="badge rounded-pill text-bg-light shadow position-absolute top-0 start-0 m-4 px-4 py-3 fs-6 fw-normal">
+                <i class="bi bi-star-fill text-warning"></i>
+                <span id="recipeRating" class="fw-semibold"></span>
+                <span id="recipeReviews" class="text-secondary"></span>
+              </span>
+
+              <div class="bg-white shadow rounded-4 position-absolute bottom-0 start-0 end-0 m-4 py-3">
+                <div class="row text-center g-0">
+                  <div class="col-4">
+                    <i class="bi bi-clock-fill text-orange fs-4"></i>
+                    <div class="text-secondary small">Prep Time</div>
+                    <div id="prepTime" class="fw-semibold fs-6"></div>
+                  </div>
+                  <div class="col-4">
+                    <i class="bi bi-fire text-danger fs-4"></i>
+                    <div class="text-secondary small">Cook Time</div>
+                    <div id="cookTime" class="fw-semibold fs-6"></div>
+                  </div>
+                  <div class="col-4">
+                    <i class="bi bi-people-fill text-primary fs-4"></i>
+                    <div class="text-secondary small">Servings</div>
+                    <div id="servings" class="fw-semibold fs-6"></div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Details side -->
+        <div class="col-12 col-lg-7 recipe-details overflow-y-auto">
+          <div class="p-4 p-lg-4 d-flex flex-column h-100">
+
+            <div class="mb-3">
+              <span id="recipeDifficulty" class="badge rounded-pill px-3 py-2 fw-medium"></span>
+              <span id="recipeCuisine" class="badge rounded-pill bg-primary-subtle text-primary px-3 py-2 fw-medium"></span>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-start gap-3">
+              <div>
+                <h1 id="recipeName" class="recipe-title fw-bold mb-2"></h1>
+                <p id="recipeDescription" class="recipe-desc text-secondary mb-0"></p>
+              </div>
+              <div class="d-flex gap-2">
+                <button class="btn btn-soft rounded-4 icon-btn"><i class="bi bi-bookmark-fill"></i></button>
+                <button class="btn btn-soft rounded-4 icon-btn"><i class="bi bi-share-fill"></i></button>
+              </div>
+            </div>
+
+            <div id="timeWarning" class="time-warning alert alert-danger border-0 border-start border-danger border-4 d-flex gap-3 mt-4 mb-0 d-none">
+              <i class="bi bi-exclamation-triangle-fill fs-5"></i>
+              <div>
+                <strong>Extended Preparation Time</strong><br>
+                <small>This recipe requires more than 45 minutes to prepare. Plan accordingly!</small>
+              </div>
+            </div>
+
+            <!-- Tabs -->
+            <ul class="nav nav-underline nav-fill flex-nowrap border-bottom mt-4 fs-6 fw-medium recipe-tabs">
+              <li class="nav-item">
+                <button class="nav-link active tab-link small text-nowrap px-1" data-bs-toggle="tab" data-bs-target="#ingredientsTab" type="button">
+                  <i class="bi bi-list-ol"></i> Ingredients
+                </button>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link tab-link small text-nowrap px-1" data-bs-toggle="tab" data-bs-target="#instructionsTab" type="button">
+                  <i class="bi bi-book-fill"></i> Instructions
+                </button>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link tab-link small text-nowrap px-1" data-bs-toggle="tab" data-bs-target="#nutritionTab" type="button">
+                  <i class="bi bi-pie-chart-fill"></i> Nutrition
+                </button>
+              </li>
+              <li class="nav-item">
+                <button class="nav-link tab-link small text-nowrap px-1" data-bs-toggle="tab" data-bs-target="#tipsTab" type="button">
+                  <i class="bi bi-lightbulb-fill"></i> Chef's Tips
+                </button>
+              </li>
+            </ul>
+
+            <div class="tab-content tab-area overflow-y-auto mt-3 mt-lg-3">
+              <div class="tab-pane fade show active" id="ingredientsTab"></div>
+              <div class="tab-pane fade" id="instructionsTab"></div>
+              <div class="tab-pane fade" id="nutritionTab"></div>
+              <div class="tab-pane fade" id="tipsTab"></div>
+            </div>
+
+            <hr class="my-3 mt-auto">
+            <button onclick="showRandomMeal()" class="btn bg-brand text-white shadow rounded-4 fw-semibold try-btn">
+              <i class="bi bi-arrow-repeat"></i> Try Another Recipe
+            </button>
+
+          </div>
+        </div>
+
+      </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

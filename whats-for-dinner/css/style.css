@@ -1,0 +1,56 @@
+body {
+  background: linear-gradient(to bottom right, #fff7ed, #fffbeb, #fefce8);
+}
+
+.bg-brand { background: linear-gradient(to right, #f97316, #e11d48); }
+.bg-soft { background: linear-gradient(to bottom right, #fff7ed, #fffbeb); }
+.btn-soft { background: #ffedd5; color: #ea580c; }
+.btn-soft:hover { background: #fed7aa; color: #ea580c; }
+.text-orange { color: #ea580c; }
+
+.recipe-img { height: 380px; }
+.recipe-row { min-height: 43.75rem; }
+.recipe-details { height: 43.75rem; }
+.tab-area { height: 320px; }
+
+.nav-icon { cursor: pointer; transition: color 0.2s ease; }
+.nav-icon:hover { color: #ea580c !important; }
+
+.num {
+  width: 1.75rem; height: 1.75rem; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%; background: #ea580c; color: #fff;
+  font-size: 13px; font-weight: 600;
+}
+
+.nav-underline {
+  --bs-nav-underline-link-active-color: #ea580c;
+  --bs-nav-link-color: #374151;
+  --bs-nav-underline-border-width: 2px;
+}
+.nav-underline .nav-link.active { border-bottom-color: #ea580c; }
+
+/* ---------- sizes (mobile first) ---------- */
+.logo-box   { width: 3rem; height: 3rem; }
+.avatar-box { width: 2.5rem; height: 2.5rem; }
+.recipe-title { font-size: 2rem; }
+.recipe-desc  { font-size: 1rem; }
+.icon-btn  { font-size: 1rem; padding: 0.65rem 0.8rem; }
+.tab-link  { padding-top: 0.6rem; padding-bottom: 0.6rem; }
+.try-btn   { font-size: 1rem; padding: 0.65rem 1.25rem; }
+.list-text { font-size: 1rem; }
+
+/* ---------- Nutrition cards ---------- */
+.nutri-card { background: #f9fafb; }
+.nutri-icon {
+  width: 2.5rem; height: 2.5rem; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 0.75rem; font-size: 1.1rem;
+}
+.nutri-orange { background: #ffedd5; color: #ea580c; }
+.nutri-blue   { background: #dbeafe; color: #2563eb; }
+.nutri-yellow { background: #fef9c3; color: #ca8a04; }
+.nutri-red    { background: #fee2e2; color: #dc2626; }
+.nutri-green  { background: #dcfce7; color: #16a34a; }
+.nutri-pink   { background: #fce7f3; color: #db2777; }
+
